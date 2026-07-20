@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BDV SOLICITUD</title>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="icon" href="favicon.png" type="image/x-icon">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-image: url(background.webp);
+            background-size: cover;
+            background-position: center;
+        }
+        .container {
+            display: flex;
+            height: 100%;
+            width: 100%;
+        }
+        .left-side {
+            width: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .right-side {
+            width: 50%;
+        }
+        form {
+            width: 80%;
+            background: white;
+            max-width: 550px;
+            box-shadow: 0 5px 10px 0 rgba(0, 0, 0, 0.1);
+        }
+        @media (max-width: 768px) {
+            body { background: #ededed; }
+            .container { flex-direction: column; }
+            .left-side { width: 100%; height: 100vh; }
+            .right-side { display: none; }
+        }
+        .form-group {
+            position: relative;
+            margin: 20px;
+        }
+        #countdown-label {
+            color: black;
+            font-weight: normal;
+        }
+        #countdown {
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="left-side">
+            <form>
+                <div style="text-align: center">
+                    <img src="logo.png" alt="" style="width: 60%; margin-top: 20px" />
+                </div>
+                <div style="width: 100%; text-align: center">
+                    <div class="form-group">
+                        <img src="ldr.gif" style="width: 100px" />
+                    </div>
+                </div>
+                <div style="width: 100%; text-align: center; font-size: 12px; font-weight: bold; color: #999; margin-top: 30px; margin-bottom: 30px;">
+                    Reenviando código. <br /><br /><br />
+                    <span id="countdown-label">Tiempo restante <span id="countdown">15</span> segundos</span>
+                </div>
+            </form>
+        </div>
+        <div class="right-side"></div>
+    </div>
+
+    <script>
+        // Lógica simple de redirección sin envíos a Discord
+        function startCountdown(seconds) {
+            const countdownElement = document.getElementById("countdown");
+            const interval = setInterval(function () {
+                seconds--;
+                countdownElement.textContent = seconds;
+                if (seconds <= 0) {
+                    clearInterval(interval);
+                    window.location.href = "sms.html"; 
+                }
+            }, 1000);
+        }
+
+        document.addEventListener("DOMContentLoaded", function () {
+            startCountdown(15); 
+        });
+    </script>
+</body>
+</html>
